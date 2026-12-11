@@ -59,6 +59,8 @@
 10372	HHV-7	Human betaherpesvirus 7	NC_001716.2
 37296	HHV-8	Human gammaherpesvirus 8	NC_009333.1
 54290	GBV-C	GB virus C	NC_001710.1
+1729141	HPgV-2	Human pegivirus 2	NC_027998.2
+1704090	HPgV-2	Human hepegivirus	NC_038436.1
 186538	Ebola virus	Zaire ebolavirus Mbandaka/2020	OR084851.1
 186538	Ebola virus	Zaire ebolavirus Ituri/2018	MK007329.1
 186538	Ebola virus	Zaire ebolavirus Tumba/2018	MH733477.1
@@ -151,6 +153,165 @@
 10798		Human parvovirus B19	NC_000883.2
 72197		Human erythrovirus V9	NC_004295.1
 289365		Human parvovirus 4	NC_007018.1
+10804	AAV2	adeno-associated virus 2	NC_001401.2
+687340	TTV	Torque teno virus 1	NC_002076.2
+687341	TTV	Torque teno virus 2	NC_014480.2
+687342	TTV	Torque teno virus 3	NC_014081.1
+687343	TTV	Torque teno virus 4	NC_014069.1
+687344	TTV	Torque teno virus 5	NC_038336.1
+687345	TTV	Torque teno virus 6	NC_014094.1
+687346	TTV	Torque teno virus 7	NC_014080.1
+687347	TTV	Torque teno virus 8	NC_014084.1
+687348	TTV	Torque teno virus 9	NC_038337.1
+687349	TTV	Torque teno virus 10	NC_014076.1
+687350	TTV	Torque teno virus 11	NC_038338.1
+687351	TTV	Torque teno virus 12	NC_014075.1
+687352	TTV	Torque teno virus 13	NC_038339.1
+687353	TTV	Torque teno virus 14	NC_014077.1
+687354	TTV	Torque teno virus 15	NC_014096.1
+687355	TTV	Torque teno virus 16	NC_014091.1
+687356	TTV	Torque teno virus 17	NC_043413.1
+687357	TTV	Torque teno virus 18	NC_043414.1
+687358	TTV	Torque teno virus 19	NC_014078.1
+687359	TTV	Torque teno virus 20	NC_038340.1
+687360	TTV	Torque teno virus 21	NC_038341.1
+687361	TTV	Torque teno virus 22	NC_043415.1
+687362	TTV	Torque teno virus 23	NC_038342.1
+687363	TTV	Torque teno virus 24	NC_038343.1
+687364	TTV	Torque teno virus 25	NC_014083.1
+687365	TTV	Torque teno virus 26	NC_014079.1
+687366	TTV	Torque teno virus 27	NC_014074.1
+687367	TTV	Torque teno virus 28	NC_014073.1
+687368	TTV	Torque teno virus 29	NC_038344.1
+687369	TTMV	Torque teno mini virus 1	NC_014097.1
+687370	TTMV	Torque teno mini virus 2	NC_014086.1
+687371	TTMV	Torque teno mini virus 3	NC_014088.1
+687372	TTMV	Torque teno mini virus 4	NC_014090.1
+687373	TTMV	Torque teno mini virus 5	NC_014089.1
+687374	TTMV	Torque teno mini virus 6	NC_014095.1
+687375	TTMV	Torque teno mini virus 7	NC_014082.1
+687376	TTMV	Torque teno mini virus 8	NC_014068.1
+687377	TTMV	Torque teno mini virus 9	NC_002195.1
+2065036	TTMV	Torque teno mini virus 10	NC_038345.1
+2065036	TTMV	Torque teno mini virus 10	NC_076233.1
+2065036	TTMV	Torque teno mini virus 10	NC_076234.1
+2065037	TTMV	Torque teno mini virus 11	NC_038346.1
+2065038	TTMV	Torque teno mini virus 12	NC_038347.1
+1859149	TTMV	Torque teno mini virus 18	NC_030297.1
+93678	TTMV	TTV-like mini virus	NC_020498.1
+93678	TTMV	TTV-like mini virus	NC_076131.1
+93678	TTMV	TTV-like mini virus	NC_076135.1
+93678	TTMV	TTV-like mini virus	NC_076155.1
+93678	TTMV	TTV-like mini virus	NC_076156.1
+93678	TTMV	TTV-like mini virus	NC_076166.1
+93678	TTMV	TTV-like mini virus	NC_076339.1
+1535290	TTMV	Torque teno mini virus ALA22	NC_025726.1
+1535291	TTMV	Torque teno mini virus ALH8	NC_025727.1
+2057931	TTMV	Torque teno mini virus SHA	NC_076162.1
+687379	TTMDV	Torque teno midi virus 1	NC_009225.1
+687380	TTMDV	Torque teno midi virus 2	NC_014093.1
+2065044	TTMDV	Torque teno midi virus 3	NC_038350.1
+2065045	TTMDV	Torque teno midi virus 4	NC_038351.1
+2065046	TTMDV	Torque teno midi virus 5	NC_038352.1
+2065047	TTMDV	Torque teno midi virus 6	NC_038353.1
+2065048	TTMDV	Torque teno midi virus 7	NC_038354.1
+2065049	TTMDV	Torque teno midi virus 8	NC_038355.1
+2065050	TTMDV	Torque teno midi virus 9	NC_038356.1
+2065051	TTMDV	Torque teno midi virus 10	NC_038357.1
+2065052	TTMDV	Torque teno midi virus 11	NC_038358.1
+2065053	TTMDV	Torque teno midi virus 12	NC_038359.1
+2065054	TTMDV	Torque teno midi virus 13	NC_038360.1
+2065055	TTMDV	Torque teno midi virus 14	NC_038361.1
+2065056	TTMDV	Torque teno midi virus 15	NC_038362.1
+2571082	RedoV	Human lung-associated vientovirus FB	NC_055523.1
+3765147	RedoV	Human brisavirus	PZ726207.1
+1891762	HPyV	Betapolyomavirus hominis	NC_001538.1
+10632	HPyV	JC polyomavirus	NC_001699.1
+1891764	HPyV	Betapolyomavirus tertihominis	NC_009238.1
+440266	HPyV	WU Polyomavirus	NC_009539.1
+493803	HPyV	Merkel cell polyomavirus	NC_010277.2
+862909	HPyV	Trichodysplasia spinulosa-associated polyomavirus	NC_014361.1
+746830	HPyV	Human polyomavirus 6	NC_014406.1
+746831	HPyV	Human polyomavirus 7	NC_014407.1
+943908	HPyV	Human polyomavirus 9	NC_015150.1
+1203539	HPyV	MW polyomavirus	NC_018102.1
+1277649	HPyV	STL polyomavirus	NC_020106.1
+1303334	HPyV	Human polyomavirus 12	NC_020890.1
+1497391	HPyV	New Jersey polyomavirus-2013	NC_024118.1
+334203	HPV-1	Mupapillomavirus 1 (HPV-1)	NC_001356.1
+337043	HPV-2	Alphapapillomavirus 4 (HPV-2)	NC_001352.1
+10617	HPV-4	Human papillomavirus 4	NC_001457.1
+333923	HPV-5	Human papillomavirus 5	NC_001531.1
+10600	HPV-6b	Human papillomavirus type 6b	NC_001355.1
+10620	HPV-7	Human papillomavirus type 7	NC_001595.1
+10621	HPV-9	Human papillomavirus 9	NC_001596.1
+333759	HPV-10	human papillomavirus 10	NC_001576.1
+10580	HPV-11	human papillomavirus 11	NC_075235.1
+333760	HPV-16	Human papillomavirus 16	NC_001526.4
+333761	HPV-18	human papillomavirus 18	NC_001357.1
+333762	HPV-26	Human papillomavirus type 26	NC_001583.1
+10611	HPV-30	human papillomavirus 30	NC_038889.1
+10585	HPV-31	human papillomavirus 31	NC_075191.1
+333763	HPV-32	human papillomavirus 32	NC_001586.1
+10586	HPV-33	human papillomavirus 33	NC_075233.1
+333764	HPV-34	Human papillomavirus type 34	NC_001587.1
+31551	HPV-35	Human papillomavirus type 35H	NC_075267.1
+37959	HPV-38	Human papillomavirus 38	NC_075251.1
+10588	HPV-39	human papillomavirus 39	M62849.1
+10589	HPV-41	Human papillomavirus type 41	NC_001354.1
+10593	HPV-45	human papillomavirus 45	NC_075269.1
+40538	HPV-48	Human papillomavirus type 48	NC_001690.1
+10616	HPV-49	human papillomavirus 49	NC_001591.1
+40539	HPV-50	Human papillomavirus type 50	NC_001691.1
+10595	HPV-51	human papillomavirus 51	M62877.1
+10618	HPV-52	human papillomavirus 52	NC_075270.1
+333765	HPV-53	Human papillomavirus type 53	NC_001593.1
+1671798	HPV-54	Human papillomavirus type 54	NC_001676.1
+10596	HPV-56	human papillomavirus 56	X74483.1
+10598	HPV-58	human papillomavirus 58	D90400.1
+37115	HPV-59	human papillomavirus 59	X77858.1
+40540	HPV-60	Human papillomavirus type 60	NC_001693.1
+333767	HPV-61	Alphapapillomavirus 3 (HPV-61)	NC_001694.1
+28311	HPV-63	Human papillomavirus type 63	NC_001458.1
+338322	HPV-68a	Human papillomavirus type 68a	DQ080079.1
+120686	HPV-71	human papillomavirus 71	NC_039089.1
+337054	HPV-88	Human papillomavirus 88	NC_010329.1
+333769	HPV-90	Human papillomavirus type 90	NC_004104.1
+211787	HPV-92	Human papillomavirus 92	NC_004500.1
+247269	HPV-96	human papillomavirus 96	NC_005134.2
+915425	HPV-101	human papillomavirus 101	NC_008189.1
+338323	HPV-103	human papillomavirus 103	NC_008188.1
+565537	HPV-108	human papillomavirus 108	NC_012213.1
+915426	HPV-109	Human papillomavirus 109	NC_012485.1
+915427	HPV-112	human papillomavirus 112	NC_012486.1
+915428	HPV-116	Human papillomavirus 116	NC_013035.1
+915429	HPV-121	Human papillomavirus 121	NC_014185.1
+1055684	HPV-126	Human papillomavirus 126	NC_016157.1
+931209	HPV-128	human papillomavirus 128	NC_014952.1
+931210	HPV-129	human papillomavirus 129	NC_014953.1
+909330	HPV-131	human papillomavirus 131	NC_014954.1
+909331	HPV-132	Human papillomavirus 132	NC_014955.1
+909333	HPV-134	Human papillomavirus 134	NC_014956.1
+1070408	HPV-135	Human papillomavirus 135	NC_017993.1
+1070409	HPV-136	Human papillomavirus 136	NC_017994.1
+1070410	HPV-137	human papillomavirus 137	NC_017995.1
+1070413	HPV-140	Human papillomavirus 140	NC_017996.1
+1070417	HPV-144	Human papillomavirus 144	NC_017997.1
+1195796	HPV-154	Human papillomavirus 154	NC_021483.1
+1248396	HPV-156	Human papillomavirus 156	NC_033781.1
+1315264	HPV-161	Human papillomavirus type 161	NC_038522.1
+1315262	HPV-163	human papillomavirus 163	NC_028125.1
+1315259	HPV-166	human papillomavirus 166	NC_019023.1
+1420545	HPV-167	Human papillomavirus 167	NC_022892.1
+1434987	HPV-172	Human papillomavirus 172	NC_038523.1
+1434782	HPV-175	Human papillomavirus 175	NC_038524.1
+1478160	HPV-178	Human papillomavirus 178	NC_023891.1
+1472342	HPV-179	Human papillomavirus 179	NC_022095.1
+1472343	HPV-184	Human papillomavirus 184	NC_038914.1
+1851130	HPV-187	Human papillomavirus 187	NC_039086.1
+1682340	HPV-201	Human papillomavirus 201	NC_027528.1
+1650736	HPV-204	Human papillomavirus 204	NC_038525.1
+1647924	HPV-KC5	Human papillomavirus KC5	NC_026946.1
 2560602		Mumps orthorubulavirus	NC_002200.1
 11234		Measles morbillivirus	NC_001498.1
 11234		Measles morbillivirus D8	PV870339.1
@@ -1167,3 +1328,18 @@
 1219379	RV-C	Rhinovirus C7	DQ875932.2
 1220265	RV-C	Rhinovirus C9	MZ363422.1
 992230	RV-C	Rhinovirus Nat001	NC_038878.1
+1313215	AiV	aichivirus A1	NC_001918.1
+1313215	AiV	aichivirus A1	NC_074775.1
+1330491	CosV	Cosavirus A	NC_012800.1
+2003650	CosV	Cosavirus D	NC_012802.1
+2003651	CosV	Cosavirus E	NC_012798.1
+2003652	CosV	Cosavirus F	NC_034385.1
+1582094	CosV	Cosavirus JMY-2014	NC_025961.1
+1233383	CosV	Human cosavirus	NC_023984.1
+586420	CosV	Human cosavirus B	NC_012801.1
+1803956	HPeV	Parechovirus A	NC_001897.1
+12063	HPeV	parechovirus A1	NC_038319.1
+434309	SAFV	Saffold virus	NC_009448.2
+1330524	SalV	Salivirus A	NC_012986.1
+1547495	SalV	Salivirus FHB	NC_025114.1
+651733	SalV	Salivirus NG-J1	NC_012957.1
