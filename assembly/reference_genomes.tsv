@@ -236,6 +236,80 @@
 1277649	HPyV	STL polyomavirus	NC_020106.1
 1303334	HPyV	Human polyomavirus 12	NC_020890.1
 1497391	HPyV	New Jersey polyomavirus-2013	NC_024118.1
+334203	HPV-1	Mupapillomavirus 1 (HPV-1)	NC_001356.1
+337043	HPV-2	Alphapapillomavirus 4 (HPV-2)	NC_001352.1
+10617	HPV-4	Human papillomavirus 4	NC_001457.1
+333923	HPV-5	Human papillomavirus 5	NC_001531.1
+10600	HPV-6b	Human papillomavirus type 6b	NC_001355.1
+10620	HPV-7	Human papillomavirus type 7	NC_001595.1
+10621	HPV-9	Human papillomavirus 9	NC_001596.1
+333759	HPV-10	human papillomavirus 10	NC_001576.1
+10580	HPV-11	human papillomavirus 11	NC_075235.1
+333760	HPV-16	Human papillomavirus 16	NC_001526.4
+333761	HPV-18	human papillomavirus 18	NC_001357.1
+333762	HPV-26	Human papillomavirus type 26	NC_001583.1
+10611	HPV-30	human papillomavirus 30	NC_038889.1
+10585	HPV-31	human papillomavirus 31	NC_075191.1
+333763	HPV-32	human papillomavirus 32	NC_001586.1
+10586	HPV-33	human papillomavirus 33	NC_075233.1
+333764	HPV-34	Human papillomavirus type 34	NC_001587.1
+31551	HPV-35	Human papillomavirus type 35H	NC_075267.1
+37959	HPV-38	Human papillomavirus 38	NC_075251.1
+10588	HPV-39	human papillomavirus 39	M62849.1
+10589	HPV-41	Human papillomavirus type 41	NC_001354.1
+10593	HPV-45	human papillomavirus 45	NC_075269.1
+40538	HPV-48	Human papillomavirus type 48	NC_001690.1
+10616	HPV-49	human papillomavirus 49	NC_001591.1
+40539	HPV-50	Human papillomavirus type 50	NC_001691.1
+10595	HPV-51	human papillomavirus 51	M62877.1
+10618	HPV-52	human papillomavirus 52	NC_075270.1
+333765	HPV-53	Human papillomavirus type 53	NC_001593.1
+1671798	HPV-54	Human papillomavirus type 54	NC_001676.1
+10596	HPV-56	human papillomavirus 56	X74483.1
+10598	HPV-58	human papillomavirus 58	D90400.1
+37115	HPV-59	human papillomavirus 59	X77858.1
+40540	HPV-60	Human papillomavirus type 60	NC_001693.1
+333767	HPV-61	Alphapapillomavirus 3 (HPV-61)	NC_001694.1
+28311	HPV-63	Human papillomavirus type 63	NC_001458.1
+338322	HPV-68a	Human papillomavirus type 68a	DQ080079.1
+120686	HPV-71	human papillomavirus 71	NC_039089.1
+337054	HPV-88	Human papillomavirus 88	NC_010329.1
+333769	HPV-90	Human papillomavirus type 90	NC_004104.1
+211787	HPV-92	Human papillomavirus 92	NC_004500.1
+247269	HPV-96	human papillomavirus 96	NC_005134.2
+915425	HPV-101	human papillomavirus 101	NC_008189.1
+338323	HPV-103	human papillomavirus 103	NC_008188.1
+565537	HPV-108	human papillomavirus 108	NC_012213.1
+915426	HPV-109	Human papillomavirus 109	NC_012485.1
+915427	HPV-112	human papillomavirus 112	NC_012486.1
+915428	HPV-116	Human papillomavirus 116	NC_013035.1
+915429	HPV-121	Human papillomavirus 121	NC_014185.1
+1055684	HPV-126	Human papillomavirus 126	NC_016157.1
+931209	HPV-128	human papillomavirus 128	NC_014952.1
+931210	HPV-129	human papillomavirus 129	NC_014953.1
+909330	HPV-131	human papillomavirus 131	NC_014954.1
+909331	HPV-132	Human papillomavirus 132	NC_014955.1
+909333	HPV-134	Human papillomavirus 134	NC_014956.1
+1070408	HPV-135	Human papillomavirus 135	NC_017993.1
+1070409	HPV-136	Human papillomavirus 136	NC_017994.1
+1070410	HPV-137	human papillomavirus 137	NC_017995.1
+1070413	HPV-140	Human papillomavirus 140	NC_017996.1
+1070417	HPV-144	Human papillomavirus 144	NC_017997.1
+1195796	HPV-154	Human papillomavirus 154	NC_021483.1
+1248396	HPV-156	Human papillomavirus 156	NC_033781.1
+1315264	HPV-161	Human papillomavirus type 161	NC_038522.1
+1315262	HPV-163	human papillomavirus 163	NC_028125.1
+1315259	HPV-166	human papillomavirus 166	NC_019023.1
+1420545	HPV-167	Human papillomavirus 167	NC_022892.1
+1434987	HPV-172	Human papillomavirus 172	NC_038523.1
+1434782	HPV-175	Human papillomavirus 175	NC_038524.1
+1478160	HPV-178	Human papillomavirus 178	NC_023891.1
+1472342	HPV-179	Human papillomavirus 179	NC_022095.1
+1472343	HPV-184	Human papillomavirus 184	NC_038914.1
+1851130	HPV-187	Human papillomavirus 187	NC_039086.1
+1682340	HPV-201	Human papillomavirus 201	NC_027528.1
+1650736	HPV-204	Human papillomavirus 204	NC_038525.1
+1647924	HPV-KC5	Human papillomavirus KC5	NC_026946.1
 2560602		Mumps orthorubulavirus	NC_002200.1
 11234		Measles morbillivirus	NC_001498.1
 11234		Measles morbillivirus D8	PV870339.1
