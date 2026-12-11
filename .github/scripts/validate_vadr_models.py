@@ -24,6 +24,53 @@ def extract_mkey_value(vadr_opts):
         return match.group(1)
     return None
 
+# Prefix that file-path arguments inside vadr_opts must use: pipelines unpack the
+# model tarball and link its single top-level directory as ./vadr-models
+VADR_MODELS_PREFIX = 'vadr-models/'
+
+# blastn database files v-annotate.pl requires alongside an --r_file fasta (VADR 1.7.1+)
+BLASTN_DB_SUFFIXES = ['.nhr', '.nin', '.nsq', '.ndb', '.not', '.nto', '.ntf']
+
+def check_vadr_opts_syntax(vadr_opts):
+    """Reject shell syntax in vadr_opts: pipelines may not pass it through a shell."""
+    bad = [c for c in '$`;|&<>(){}\\\'"' if c in vadr_opts]
+    if bad:
+        raise ValueError(f"vadr_opts contains shell metacharacters {bad}: {vadr_opts!r}")
+
+def extract_r_file_value(vadr_opts):
+    """Extract the --r_file value from vadr_opts string (None if the option is absent)."""
+    if not vadr_opts:
+        return None
+    tokens = vadr_opts.split()
+    if '--r_file' not in tokens:
+        return None
+    idx = tokens.index('--r_file')
+    if idx + 1 >= len(tokens) or tokens[idx + 1].startswith('-'):
+        raise ValueError(f"--r_file is missing its file argument: {vadr_opts!r}")
+    return tokens[idx + 1]
+
+def find_base_dir(extract_dir):
+    """Return the archive's single top-level directory (what pipelines link as vadr-models/)."""
+    subdirs = [d for d in os.listdir(extract_dir) if os.path.isdir(os.path.join(extract_dir, d))]
+    if not subdirs:
+        raise FileNotFoundError(f"No subdirectories found in extracted archive")
+    return os.path.join(extract_dir, subdirs[0])
+
+def check_r_file(extract_dir, r_file_value):
+    """Check that an --r_file path resolves inside the archive, with its blastn db files."""
+    if not r_file_value:
+        return
+    if not r_file_value.startswith(VADR_MODELS_PREFIX):
+        raise ValueError(f"--r_file must be a relative path starting with '{VADR_MODELS_PREFIX}': {r_file_value}")
+    rel = r_file_value[len(VADR_MODELS_PREFIX):]
+    if os.path.isabs(rel) or '..' in rel.split('/'):
+        raise ValueError(f"--r_file must stay inside '{VADR_MODELS_PREFIX}': {r_file_value}")
+    file_path = os.path.join(find_base_dir(extract_dir), rel)
+    for sfx in [''] + BLASTN_DB_SUFFIXES:
+        if not os.path.exists(file_path + sfx):
+            raise FileNotFoundError(f"Missing --r_file file: {file_path + sfx}")
+    print(f"Found --r_file and its blastn db files: {file_path}")
+
 def download_file(url, dest_path):
     """Download a file from URL to destination path."""
     print(f"Downloading: {url}")
@@ -57,13 +104,8 @@ def check_mkey_files(extract_dir, mkey_value, subdir=None):
     if not mkey_value:
         return  # No mkey specified, nothing to check
     
-    # Find the first (and likely only) subdirectory of extract_dir
-    subdirs = [d for d in os.listdir(extract_dir) if os.path.isdir(os.path.join(extract_dir, d))]
-    if not subdirs:
-        raise FileNotFoundError(f"No subdirectories found in extracted archive")
-    
-    # Start with the first subdirectory
-    base_dir = os.path.join(extract_dir, subdirs[0])
+    # Start with the first (and likely only) subdirectory of extract_dir
+    base_dir = find_base_dir(extract_dir)
     
     # If subdir is specified, go one level deeper
     if subdir:
@@ -102,6 +144,8 @@ def validate_vadr_models(tsv_file):
             if not tar_url:
                 raise ValueError(f"Empty tar_url for row {row_num}")
             
+            check_vadr_opts_syntax(vadr_opts)
+
             # Extract mkey value
             mkey_value = extract_mkey_value(vadr_opts)
             if mkey_value:
@@ -126,6 +170,7 @@ def validate_vadr_models(tsv_file):
                 
                 # Check for required mkey files
                 check_mkey_files(extract_dir, mkey_value, tar_subdir)
+                check_r_file(extract_dir, extract_r_file_value(vadr_opts))
             
             # Temporary directory is automatically cleaned up here
             print(f"Row {row_num} validation passed")
