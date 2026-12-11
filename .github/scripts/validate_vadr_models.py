@@ -38,13 +38,16 @@ def check_vadr_opts_syntax(vadr_opts):
         raise ValueError(f"vadr_opts contains shell metacharacters {bad}: {vadr_opts!r}")
 
 def extract_r_file_value(vadr_opts):
-    """Extract the --r_file value from vadr_opts string."""
+    """Extract the --r_file value from vadr_opts string (None if the option is absent)."""
     if not vadr_opts:
         return None
-    match = re.search(r'--r_file\s+(\S+)', vadr_opts)
-    if match:
-        return match.group(1)
-    return None
+    tokens = vadr_opts.split()
+    if '--r_file' not in tokens:
+        return None
+    idx = tokens.index('--r_file')
+    if idx + 1 >= len(tokens) or tokens[idx + 1].startswith('-'):
+        raise ValueError(f"--r_file is missing its file argument: {vadr_opts!r}")
+    return tokens[idx + 1]
 
 def find_base_dir(extract_dir):
     """Return the archive's single top-level directory (what pipelines link as vadr-models/)."""
