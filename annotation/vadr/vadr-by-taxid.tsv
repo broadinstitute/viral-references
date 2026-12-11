@@ -23,4 +23,10 @@ tax_id	taxon_name	min_seq_len	max_seq_len	vadr_min_ram_gb	vadr_opts	vadr_model_t
 2560602	MuV		18000	16	--mkey muv -r --indefclass 0.025	https://github.com/greninger-lab/vadr-models-muv/archive/refs/tags/v1.01.tar.gz	muv
 11041	RuV		10000	16	--mkey ruv -r	https://github.com/greninger-lab/vadr-models-ruv/archive/refs/tags/v1.01.tar.gz	ruv
 208726	HAV		9000		--mkey hav -r --xnocomp	https://github.com/greninger-lab/vadr-models-hav/archive/b1f29b27bc77acf4b0ab8acc61dac7355ffc912e.tar.gz	hav
-3428503	HRV-B		8000		--mkey hrvB -r	https://github.com/greninger-lab/vadr-models-hrv/archive/d31621ac8c1c7fd8e71b0983f580964a69e25063.tar.gz	hrvB
+3428500	EV-A		8000		--mkey evA -r --r_file vadr-models/evA/evA.rpn.fa	https://github.com/greninger-lab/vadr-models-ev/archive/refs/tags/v1.10.tar.gz	evA
+3428502	EV-B		8000		--mkey evB -r --r_file vadr-models/evB/evB.rpn.fa	https://github.com/greninger-lab/vadr-models-ev/archive/refs/tags/v1.10.tar.gz	evB
+3428505	EV-C		8000		--mkey evC -r --r_file vadr-models/evC/evC.rpn.fa	https://github.com/greninger-lab/vadr-models-ev/archive/refs/tags/v1.10.tar.gz	evC
+3428506	EV-D		8000		--mkey evD -r --r_file vadr-models/evD/evD.rpn.fa	https://github.com/greninger-lab/vadr-models-ev/archive/refs/tags/v1.10.tar.gz	evD
+3428501	HRV-A		8000		--mkey hrvA -r --r_file vadr-models/hrvA/hrvA.rpn.fa --nn_lowidclass 0.85	https://github.com/greninger-lab/vadr-models-hrv/archive/refs/tags/v1.1.tar.gz	hrvA
+3428503	HRV-B		8000		--mkey hrvB -r --r_file vadr-models/hrvB/hrvB.rpn.fa --nn_lowidclass 0.85	https://github.com/greninger-lab/vadr-models-hrv/archive/refs/tags/v1.1.tar.gz	hrvB
+3428504	HRV-C		8000		--mkey hrvC -r --r_file vadr-models/hrvC/hrvC.rpn.fa --nn_lowidclass 0.85	https://github.com/greninger-lab/vadr-models-hrv/archive/refs/tags/v1.1.tar.gz	hrvC
