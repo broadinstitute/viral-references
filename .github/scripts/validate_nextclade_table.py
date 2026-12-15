@@ -2,10 +2,25 @@
 """
 Validate the nextclade-by-taxid lookup table.
 
+The table has three columns: tax_id, nextclade_dataset, nextclade_datasets.
+
+Consumers read it by header name, so the two dataset columns form a compatibility
+contract (see viral-pipelines#694):
+  - nextclade_dataset (column 2) is what older pipeline versions read. It is
+    required on every row.
+  - nextclade_datasets (column 3) is a '|'-delimited list, used for segmented
+    viruses that need one dataset per segment. Newer pipeline versions use it when
+    it is non-blank and SUPERSEDE column 2 entirely; when it is blank or the column
+    is absent they fall back to column 2.
+
+Because a populated column 3 supersedes column 2, column 2 must appear somewhere in
+column 3, or an old and a new pipeline would type the same taxon against different
+datasets with nothing to flag it. Check 1 enforces that.
+
 Three checks:
-  1. TSV structure (offline).
-  2. Every nextclade_dataset name resolves against the upstream Nextclade dataset
-     index. The index is fetched ONCE per run, not once per row.
+  1. TSV structure, including the column 2 / column 3 contract (offline).
+  2. Every dataset name in EITHER column resolves against the upstream Nextclade
+     dataset index. The index is fetched ONCE per run, not once per row.
   3. No row is shadowed by an earlier, more general row. Requires NCBI Taxonomy;
      this check is advisory -- if NCBI is unreachable it is skipped with a warning
      and the exit status is unaffected. A shadowed row that the check actually
@@ -19,13 +34,18 @@ import os
 import sys
 import time
 import xml.etree.ElementTree as ET
+from collections import namedtuple
 
 import requests
 
 NEXTCLADE_INDEX_URL = 'https://data.clades.nextstrain.org/v3/index.json'
 NCBI_EFETCH_URL = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi'
-EXPECTED_HEADER = ['tax_id', 'nextclade_dataset']
+EXPECTED_HEADER = ['tax_id', 'nextclade_dataset', 'nextclade_datasets']
+DATASETS_DELIMITER = '|'
 RETRIES = 3
+
+# datasets is the parsed column 3 list, empty when the cell is blank
+Row = namedtuple('Row', 'line_num tax_id dataset datasets')
 
 
 def warn(msg):
@@ -52,10 +72,54 @@ def fetch_with_retries(description, do_request):
 # check 1: structure
 # --------------------------------------------------------------------------
 
+def parse_datasets(cell, dataset, line_num, tax_id, errors):
+    """Parse a column 3 cell into a list. Appends to errors; returns [] when blank/bad."""
+    if not cell:
+        return []
+
+    elements = cell.split(DATASETS_DELIMITER)
+    bad = False
+
+    for element in elements:
+        if not element.strip():
+            errors.append(
+                f'[check 1] line {line_num}: nextclade_datasets {cell!r} (tax_id {tax_id}) '
+                f'has an empty element -- no leading, trailing or doubled '
+                f'{DATASETS_DELIMITER!r}')
+            bad = True
+        elif element != element.strip():
+            errors.append(
+                f'[check 1] line {line_num}: nextclade_datasets element {element!r} '
+                f'(tax_id {tax_id}) has surrounding whitespace')
+            bad = True
+
+    seen = set()
+    for element in elements:
+        if element in seen:
+            errors.append(
+                f'[check 1] line {line_num}: nextclade_datasets {cell!r} (tax_id {tax_id}) '
+                f'lists {element!r} more than once')
+            bad = True
+        seen.add(element)
+
+    if bad:
+        return []
+
+    if dataset and dataset not in elements:
+        errors.append(
+            f'[check 1] line {line_num}: nextclade_dataset {dataset!r} (tax_id {tax_id}) '
+            f'is not among nextclade_datasets {cell!r}. A non-blank nextclade_datasets '
+            f'supersedes nextclade_dataset for newer consumers, so it must contain it -- '
+            f'otherwise older and newer pipeline versions would disagree on this taxon.')
+        return []
+
+    return elements
+
+
 def check_structure(tsv_file):
     """Parse and structurally validate the TSV. Returns (rows, errors).
 
-    rows is a list of (line_number, tax_id_str, dataset_name).
+    rows is a list of Row(line_num, tax_id, dataset, datasets).
     """
     errors = []
     rows = []
@@ -81,7 +145,7 @@ def check_structure(tsv_file):
                     f'expected {len(EXPECTED_HEADER)} (tabs, not spaces?): {fields}')
                 continue
 
-            tax_id, dataset = (field.strip() for field in fields)
+            tax_id, dataset, datasets_cell = (field.strip() for field in fields)
 
             if not tax_id:
                 errors.append(f'[check 1] line {line_num}: empty tax_id')
@@ -93,21 +157,25 @@ def check_structure(tsv_file):
                     f'[check 1] line {line_num}: tax_id {tax_id!r} is not an integer')
                 continue
 
+            # column 2 is what older consumers read, so it is required even when
+            # column 3 is populated
             if not dataset:
                 errors.append(
                     f'[check 1] line {line_num}: empty nextclade_dataset for tax_id {tax_id}')
                 continue
 
-            rows.append((line_num, tax_id, dataset))
+            datasets = parse_datasets(datasets_cell, dataset, line_num, tax_id, errors)
+
+            rows.append(Row(line_num, tax_id, dataset, datasets))
 
     seen = {}
-    for line_num, tax_id, _ in rows:
-        if tax_id in seen:
+    for row in rows:
+        if row.tax_id in seen:
             errors.append(
-                f'[check 1] line {line_num}: duplicate tax_id {tax_id} '
-                f'(first seen on line {seen[tax_id]})')
+                f'[check 1] line {row.line_num}: duplicate tax_id {row.tax_id} '
+                f'(first seen on line {seen[row.tax_id]})')
         else:
-            seen[tax_id] = line_num
+            seen[row.tax_id] = row.line_num
 
     print(f'[check 1] structure: {len(rows)} data rows, {len(errors)} problem(s)')
     return rows, errors
@@ -117,8 +185,18 @@ def check_structure(tsv_file):
 # check 2: dataset names resolve upstream
 # --------------------------------------------------------------------------
 
+def dataset_references(rows):
+    """Yield (name, line_num, tax_id, column) for every dataset name in either column."""
+    for row in rows:
+        yield row.dataset, row.line_num, row.tax_id, 'nextclade_dataset'
+        for name in row.datasets:
+            # the duplicate of column 2 inside column 3 is checked once, as column 2
+            if name != row.dataset:
+                yield name, row.line_num, row.tax_id, 'nextclade_datasets'
+
+
 def check_dataset_names(rows):
-    """Verify every dataset name is a known upstream path or shortcut."""
+    """Verify every dataset name in either column is a known upstream path or shortcut."""
     response = fetch_with_retries(
         'nextclade index',
         lambda: requests.get(NEXTCLADE_INDEX_URL, timeout=60))
@@ -136,15 +214,16 @@ def check_dataset_names(rows):
         raise RuntimeError('nextclade index contained no datasets')
 
     errors = []
-    for line_num, tax_id, dataset in rows:
-        if dataset not in known:
+    references = list(dataset_references(rows))
+    for name, line_num, tax_id, column in references:
+        if name not in known:
             errors.append(
-                f'[check 2] line {line_num}: dataset {dataset!r} (tax_id {tax_id}) '
+                f'[check 2] line {line_num}: {column} {name!r} (tax_id {tax_id}) '
                 f'is not a known upstream dataset path or shortcut')
 
-    print(f'[check 2] dataset names: checked {len(rows)} rows against '
-          f'{n_datasets} upstream datasets ({len(known)} names/shortcuts), '
-          f'{len(errors)} unresolvable')
+    print(f'[check 2] dataset names: checked {len(references)} name(s) across '
+          f'{len(rows)} rows against {n_datasets} upstream datasets '
+          f'({len(known)} names/shortcuts), {len(errors)} unresolvable')
     return errors
 
 
@@ -193,7 +272,7 @@ def check_ordering(rows):
     Returns (ran, errors). Only the fetch/parse is guarded -- once we have data,
     a shadowed row is a hard failure.
     """
-    tax_ids = [tax_id for _, tax_id, _ in rows]
+    tax_ids = [row.tax_id for row in rows]
     try:
         lineages = fetch_lineages(tax_ids)
     except Exception as err:  # noqa: BLE001 - network trouble must not fail the build
@@ -204,20 +283,25 @@ def check_ordering(rows):
     errors = []
     missing = [tax_id for tax_id in tax_ids if tax_id not in lineages]
     for tax_id in missing:
-        line_num = next(ln for ln, tid, _ in rows if tid == tax_id)
+        line_num = next(row.line_num for row in rows if row.tax_id == tax_id)
         errors.append(
             f'[check 3] line {line_num}: tax_id {tax_id} is not recognised by NCBI Taxonomy')
 
-    for i, (line_num, tax_id, dataset) in enumerate(rows):
-        ancestors = lineages.get(tax_id)
+    def describe(row):
+        """The datasets this row actually supplies, as a consumer would see them."""
+        return DATASETS_DELIMITER.join(row.datasets) if row.datasets else row.dataset
+
+    for i, row in enumerate(rows):
+        ancestors = lineages.get(row.tax_id)
         if ancestors is None:
             continue
-        for earlier_line, earlier_tax_id, earlier_dataset in rows[:i]:
-            if earlier_tax_id in ancestors:
+        for earlier in rows[:i]:
+            if earlier.tax_id in ancestors:
                 errors.append(
-                    f'[check 3] line {line_num}: tax_id {tax_id} ({dataset!r}) can never '
-                    f'match -- it is a descendant of tax_id {earlier_tax_id} '
-                    f'({earlier_dataset!r}) on line {earlier_line}, which takes precedence. '
+                    f'[check 3] line {row.line_num}: tax_id {row.tax_id} '
+                    f'({describe(row)!r}) can never match -- it is a descendant of '
+                    f'tax_id {earlier.tax_id} ({describe(earlier)!r}) on line '
+                    f'{earlier.line_num}, which takes precedence. '
                     f'Move the more specific row earlier.')
 
     resolved = len(tax_ids) - len(missing)
