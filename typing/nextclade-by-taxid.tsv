@@ -1,8 +1,8 @@
 tax_id	nextclade_dataset	nextclade_datasets
 2697049	sars-cov-2	
-641809	flu_h1n1pdm_ha	flu_h1n1pdm_ha|flu_h1n1pdm_na
 211044	nextstrain/flu/h1n1/ha	nextstrain/flu/h1n1/ha|nextstrain/flu/h1n1/na
-335341	flu_h3n2_ha	flu_h3n2_ha|flu_h3n2_na
+114727	flu_h1n1pdm_ha	flu_h1n1pdm_ha|flu_h1n1pdm_na
+114729	flu_h2n2_ha	flu_h2n2_ha|flu_h2n2_na
 119210	flu_h3n2_ha	flu_h3n2_ha|flu_h3n2_na
 102793	community/moncla-lab/iav-h5/ha/all-clades	
 518987	flu_vic_ha	flu_vic_ha|flu_vic_na
@@ -36,5 +36,7 @@ tax_id	nextclade_dataset	nextclade_datasets
 42789	enpen/enterovirus/ev-d68	
 39054	enpen/enterovirus/ev-a71	
 31704	enpen/enterovirus/cva16	
-208726	community/masphl-bioinformatics/hav/whole-genome	
+42769	enpen/enterovirus/cva10	
+12092	community/masphl-bioinformatics/hav/whole-genome	
+3052230	hcv	
 11676	community/neherlab/hiv-1/hxb2	
